@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Combien de temps me reste-t-il ? Calculateur date + durée</title>
+<meta name="description" content="Saisissez une date de départ et une durée (jours, semaines, mois, années) pour connaître la date d'échéance et le temps restant, jour par jour.">
+<link rel="canonical" href="https://gaffari6.github.io/pao-cosmetiques/temps-restant.html">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>💄</span> PAO-Cosmetiques.fr</a>
+    <nav class="main">
+      <a href="index.html">Calculateur</a>
+      <a href="guide-pao.html">Symboles PAO</a>
+      <a href="durees-vie.html">Durées de vie</a>
+      <a href="temps-restant.html">Temps restant</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Combien de temps me reste-t-il</div>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Sans inscription</span>
+    <h1>Combien de temps <em>me reste-t-il</em> ?</h1>
+    <p class="lead">Date d'ouverture d'un cosmétique, fin d'un abonnement, expiration d'un coupon… Saisissez une date de départ et une durée : l'outil calcule l'échéance et le temps qu'il vous reste, en semaines et en jours.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Votre échéance</h2>
+
+        <div class="field">
+          <label for="start">1. Date de départ</label>
+          <input type="date" id="start">
+          <p class="hint">Par exemple : la date d'ouverture d'un produit, ou aujourd'hui pour un compte à rebours.</p>
+        </div>
+
+        <div class="field">
+          <label for="dur">2. Durée</label>
+          <div style="display:flex;gap:10px">
+            <input type="number" id="dur" min="1" step="1" value="12" style="flex:1" inputmode="numeric">
+            <select id="unit" style="flex:1.2">
+              <option value="d">Jours</option>
+              <option value="w">Semaines</option>
+              <option value="m" selected>Mois</option>
+              <option value="y">Années</option>
+            </select>
+          </div>
+          <p class="hint">Ex : 12 mois = une PAO classique · 6 mois = un mascara · 24 mois = un abonnement.</p>
+        </div>
+
+        <div class="field">
+          <label for="from">3. Calculer à partir de</label>
+          <select id="from">
+            <option value="today" selected>Aujourd'hui</option>
+            <option value="start">La date de départ elle-même</option>
+          </select>
+        </div>
+
+        <button class="btn" id="calc" type="button">Calculer →</button>
+        <button class="btn secondary" id="reset" type="button" style="margin-top:10px">Réinitialiser</button>
+      </div>
+
+      <div class="card">
+        <div class="result" id="result" aria-live="polite">
+          <p class="placeholder" id="placeholder">Votre échéance s'affichera ici 👇<br>Indiquez la date, la durée, puis cliquez sur « Calculer ».</p>
+          <div id="resultBody" style="display:none">
+            <div class="size" id="deadline" style="font-size:2.4rem">—</div>
+            <div class="cup" id="verdictLine">—</div>
+            <p class="sub" id="resultSub"></p>
+            <div class="equivalences" id="eqs"></div>
+          </div>
+        </div>
+        <div class="notice" id="warn" style="display:none"></div>
+        <p class="hint" style="margin-top:14px;text-align:center">💡 Le décompte se recalcule automatiquement à chaque nouvelle saisie.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="card">
+      <h2>Comment utiliser ce calculateur de temps restant ?</h2>
+      <p>Cet outil répond à une question très concrète : <strong>« jusqu'à quand puis-je utiliser ce produit / ce service ? »</strong> Il sert aussi bien pour un cosmétique que pour un abonnement, un passeport, une garantie ou un délai administratif.</p>
+      <ol>
+        <li><strong>La date de départ</strong> : le jour où tout a commencé (ouverture du flacon, signature du contrat…).</li>
+        <li><strong>La durée</strong> : le nombre indiqué sur l'emballage ou le contrat, avec son unité (6, 12, 24 mois…).</li>
+        <li><strong>Le point de référence</strong> : « aujourd'hui » pour savoir ce qu'il vous reste, « la date de départ » pour obtenir la seule date d'échéance.</li>
+      </ol>
+      <p>L'outil affiche la <strong>date d'échéance exacte</strong>, le <strong>reste en jours</strong>, le <strong>reste en semaines</strong> et un pourcentage de temps consommé, avec un verdict couleur identique au <a href="index.html">calculateur PAO</a>.</p>
+      <div class="notice">💡 Astuce : pour un produit, la référence est toujours la <strong>date réelle d'ouverture</strong> et non la date d'achat. Si vous avez acheté un mascara il y a 4 mois mais qu'il n'est ouvert que depuis 3 semaines, c'est la date d'ouverture qui compte.</div>
+      <p>Besoin du détail des durées par type de cosmétique ? Ouvrez le <a href="durees-vie.html">tableau des durées de vie de 45 produits</a>, ou lisez le <a href="guide-pao.html">guide des symboles PAO et DDM</a>.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Les durées les plus courantes</h2>
+    <div class="card">
+      <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Durée</th><th>Utilisation typique</th><th>Produits concernés</th></tr></thead>
+        <tbody>
+          <tr><td><strong>6 mois</strong></td><td>Produits les plus fragiles</td><td>Mascara, contour des yeux, gloss, sérum à la vitamine C</td></tr>
+          <tr><td><strong>12 mois</strong></td><td>La norme de la majorité</td><td>Crème, sérum, fond de teint, huile, vernis, protection solaire</td></tr>
+          <tr><td><strong>18 mois</strong></td><td>Produits bien conservés</td><td>Crayon à lèvres, certains après-shampooings</td></tr>
+          <tr><td><strong>24 mois</strong></td><td>Produits secs / anhydres</td><td>Fard, poudre, blush, déodorant stick</td></tr>
+          <tr><td><strong>36 mois</strong></td><td>Très stables</td><td>Parfum, dissolvant, savon, sels de bain</td></tr>
+          <tr><td><strong>30 mois</strong></td><td>Règle européenne sans mention</td><td>Tout produit ne portant ni PAO ni DDM</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>PAO-Cosmetiques.fr est un outil 100 % gratuit et indépendant. Aucune donnée n'est enregistrée : tout se calcule dans votre navigateur.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Calculateur PAO</a>
+      <a href="guide-pao.html">Symboles PAO / DDM</a>
+      <a href="durees-vie.html">Durées de vie</a>
+      <a href="temps-restant.html">Temps restant</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 PAO-Cosmetiques.fr — Tous droits réservés · Outil indicatif, ne remplace pas l'avis d'un dermatologue.</div>
+</footer>
+
+<script>
+(function(){
+  function fmtDate(d){
+    var j = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+    var m = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+    return j[d.getDay()] + " " + d.getDate() + " " + m[d.getMonth()] + " " + d.getFullYear();
+  }
+
+  function addDuration(d, n, unit){
+    var r = new Date(d.getTime());
+    if(unit === "d"){ r.setDate(r.getDate() + n); }
+    else if(unit === "w"){ r.setDate(r.getDate() + n * 7); }
+    else if(unit === "y"){ r.setFullYear(r.getFullYear() + n); }
+    else {
+      var day = r.getDate();
+      r.setMonth(r.getMonth() + n);
+      if(r.getDate() < day){ r.setDate(0); }
+    }
+    return r;
+  }
+
+  function render(){
+    var startStr = document.getElementById("start").value;
+    var n = parseInt(document.getElementById("dur").value, 10);
+    var unit = document.getElementById("unit").value;
+    var from = document.getElementById("from").value;
+    var warn = document.getElementById("warn");
+
+    if(!startStr){ alert("Veuillez saisir une date de départ."); return; }
+    if(isNaN(n) || n <= 0){ alert("Veuillez saisir une durée supérieure à 0."); return; }
+
+    var start = new Date(startStr + "T12:00:00");
+    var today = new Date(); today.setHours(12,0,0,0);
+    var deadline = addDuration(start, n, unit);
+    var ref = (from === "start") ? start : today;
+    var leftMs = deadline.getTime() - ref.getTime();
+    var leftDays = Math.round(leftMs / 86400000);
+    var totalDays = Math.round((deadline.getTime() - start.getTime()) / 86400000);
+    var usedDays = Math.round((ref.getTime() - start.getTime()) / 86400000);
+    var pct = totalDays > 0 ? Math.round((usedDays / totalDays) * 100) : 100;
+    if(pct < 0) pct = 0;
+
+    var state, verdict;
+    if(leftDays < 0){ state = "danger"; verdict = "⏰ Échéance dépassée depuis " + Math.abs(leftDays) + " jour" + (Math.abs(leftDays) > 1 ? "s" : ""); }
+    else if(pct <= 70){ state = "ok"; verdict = "✅ Il vous reste " + leftDays + " jour" + (leftDays > 1 ? "s" : ""); }
+    else if(pct <= 90){ state = "warn"; verdict = "⚠️ Fin proche : " + leftDays + " jour" + (leftDays > 1 ? "s" : "") + " restant" + (leftDays > 1 ? "s" : ""); }
+    else { state = "danger"; verdict = "🔴 Derniers jours : " + leftDays + " jour" + (leftDays > 1 ? "s" : ""); }
+
+    document.getElementById("placeholder").style.display = "none";
+    document.getElementById("resultBody").style.display = "block";
+    document.getElementById("deadline").textContent = fmtDate(deadline);
+    var v = document.getElementById("verdictLine");
+    v.textContent = verdict;
+    v.style.cssText = "display:inline-block;font-weight:700;border-radius:10px;padding:8px 16px;margin-top:8px;" +
+      (state === "ok" ? "background:#e6f6ee;color:#0b8a4b;" :
+       state === "warn" ? "background:#fff3e0;color:#c77700;" :
+       "background:#fdecea;color:#c0392b;");
+
+    document.getElementById("resultSub").textContent =
+      "Départ le " + fmtDate(start) + " · durée " + n + " " +
+      (unit === "d" ? "jour(s)" : unit === "w" ? "semaine(s)" : unit === "y" ? "année(s)" : "mois") +
+      " · consommé " + Math.max(0, pct) + " %.";
+
+    var weeks = Math.floor(Math.max(0, leftDays) / 7);
+    var restDays = Math.max(0, leftDays) % 7;
+    document.getElementById("eqs").innerHTML =
+      '<div class="eq">Temps restant<b>' + Math.max(0, leftDays) + ' j</b></div>' +
+      '<div class="eq">Soit environ<b>' + weeks + ' sem ' + restDays + ' j</b></div>' +
+      '<div class="eq">Temps passé<b>' + Math.max(0, pct) + ' %</b></div>' +
+      '<div class="eq">Échéance<b>' + deadline.toLocaleDateString("fr-FR") + '</b></div>';
+
+    if(state === "danger"){
+      warn.style.display = "block";
+      warn.textContent = leftDays < 0 ?
+        "⚠️ L'échéance est dépassée : si il s'agit d'un cosmétique, il est préférable de le jeter." :
+        "⚠️ L'échéance est très proche : anticipez le renouvellement ou le remplacement.";
+    } else if(state === "warn"){
+      warn.style.display = "block";
+      warn.textContent = "💡 Vous approchez du terme : c'est le bon moment pour planifier le remplacement.";
+    } else {
+      warn.style.display = "none";
+    }
+
+    if(window.innerWidth < 760){
+      document.getElementById("result").scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  }
+
+  document.getElementById("calc").addEventListener("click", render);
+  document.getElementById("reset").addEventListener("click", function(){
+    document.getElementById("start").value = "";
+    document.getElementById("dur").value = "12";
+    document.getElementById("unit").value = "m";
+    document.getElementById("from").value = "today";
+    document.getElementById("placeholder").style.display = "block";
+    document.getElementById("resultBody").style.display = "none";
+    document.getElementById("warn").style.display = "none";
+  });
+})();
+</script>
+
+</body>
+</html>

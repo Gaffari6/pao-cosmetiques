@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculateur de Date de Péremption après Ouverture (PAO) des Cosmétiques</title>
+<meta name="description" content="Calculez la date limite d'utilisation de vos cosmétiques après ouverture : entrez le produit, la date d'ouverture et le symbole PAO (6M, 12M, 24M…). Gratuit, sans inscription.">
+<link rel="canonical" href="https://gaffari6.github.io/pao-cosmetiques/">
+<meta property="og:title" content="Calculateur PAO Cosmétiques Gratuit">
+<meta property="og:description" content="Date d'ouverture + symbole PAO = date limite d'utilisation. Calcul instantané avec code couleur vert/orange/rouge.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Calculateur de Péremption PAO des Cosmétiques",
+  "url":"https://gaffari6.github.io/pao-cosmetiques/",
+  "applicationCategory":"HealthApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires JavaScript",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}
+}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>💄</span> PAO-Cosmetiques.fr</a>
+    <nav class="main">
+      <a href="index.html">Calculateur</a>
+      <a href="guide-pao.html">Symboles PAO</a>
+      <a href="durees-vie.html">Durées de vie</a>
+      <a href="temps-restant.html">Temps restant</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Sans inscription</span>
+    <h1>Calculateur de <em>Date de Péremption après Ouverture (PAO)</em></h1>
+    <p class="lead">Un mascara ouvert depuis 9 mois, un sérum dont la couleur change… Entrez le produit, sa date d'ouverture et le symbole PAO de l'emballage : on calcule la date limite d'utilisation et le temps qu'il vous reste.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <!-- FORMULAIRE -->
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Votre produit</h2>
+
+        <div class="field">
+          <label for="product">1. Type de produit</label>
+          <select id="product">
+            <option value="mascara">Mascara — 6 mois</option>
+            <option value="fond-de-teint">Fond de teint — 12 mois</option>
+            <option value="serum">Sérum — 12 mois</option>
+            <option value="creme">Crème — 12 mois</option>
+            <option value="huile">Huile visage — 12 mois</option>
+            <option value="parfum">Parfum — 36 mois</option>
+            <option value="vernis">Vernis à ongles — 12 mois</option>
+            <option value="lipstick">Rouge à lèvres — 12 mois</option>
+            <option value="exfoliant">Exfoliant — 12 mois</option>
+            <option value="solaire">Protection solaire — 12 mois</option>
+            <option value="nettoyant">Nettoyant / gel lavant — 12 mois</option>
+            <option value="shampooing">Shampooing — 12 mois</option>
+            <option value="masque">Masque — 12 mois</option>
+            <option value="contour-yeux">Contour des yeux — 6 mois</option>
+            <option value="fard">Fard à paupières — 24 mois</option>
+            <option value="blush">Blush / poudre — 24 mois</option>
+            <option value="kohl">Crayon khôl — 12 mois</option>
+            <option value="baume">Baume à lèvres — 12 mois</option>
+            <option value="auto-bronzant">Auto-bronzant — 12 mois</option>
+            <option value="acide">Acide (AHA/BHA) — 12 mois</option>
+            <option value="autre">Autre produit — je choisis la durée</option>
+          </select>
+          <p class="hint">La durée PAO par défaut se remplit automatiquement — vous pouvez la modifier juste en dessous.</p>
+        </div>
+
+        <div class="field">
+          <label for="pao">2. Symbole PAO de l'emballage (pot ouvert)</label>
+          <select id="pao">
+            <option value="6">6M — utilisez dans les 6 mois</option>
+            <option value="12" selected>12M — utilisez dans les 12 mois</option>
+            <option value="18">18M — utilisez dans les 18 mois</option>
+            <option value="24">24M — utilisez dans les 24 mois</option>
+            <option value="36">36M — utilisez dans les 36 mois</option>
+          </select>
+          <p class="hint">Le symbole PAO (Period After Opening) est dessiné sur l'emballage sous la forme d'un pot ouvert avec une durée écrite à côté.</p>
+        </div>
+
+        <div class="field">
+          <label for="opendate">3. Date d'ouverture</label>
+          <input type="date" id="opendate">
+          <p class="hint">Si vous ne vous souvenez pas exactement, prenez le milieu du mois d'achat.</p>
+        </div>
+
+        <button class="btn" id="calc" type="button">Calculer la date limite →</button>
+        <button class="btn secondary" id="reset" type="button" style="margin-top:10px">Réinitialiser</button>
+      </div>
+
+      <!-- RÉSULTAT -->
+      <div class="card">
+        <div class="result" id="result" aria-live="polite">
+          <p class="placeholder" id="placeholder">Votre date limite s'affichera ici 👇<br>Choisissez le produit, la date d'ouverture, puis cliquez sur « Calculer ».</p>
+          <div id="resultBody" style="display:none">
+            <div class="size" id="deadline">—</div>
+            <div class="cup" id="verdictLine">—</div>
+            <p class="sub" id="resultSub"></p>
+            <div class="equivalences" id="eqs"></div>
+          </div>
+        </div>
+
+        <div class="notice" id="warn" style="display:none"></div>
+
+        <p class="hint" style="margin-top:14px;text-align:center">💡 Astuce : notez la date d'ouverture au feutre sur le fond du produit — c'est la seule façon fiable de la retrouver.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOUS-OUTILS -->
+  <section class="block">
+    <h2>Autres outils gratuits du site</h2>
+    <div class="tools-cards">
+      <a class="tool-card" href="guide-pao.html">
+        <div class="ico">📖</div>
+        <h3>Guide des symboles PAO / DDM</h3>
+        <p>Pot ouvert, sablier, dates : lire l'emballage sans se tromper.</p>
+      </a>
+      <a class="tool-card" href="durees-vie.html">
+        <div class="ico">🧴</div>
+        <h3>Durées de vie par produit</h3>
+        <p>Plus de 40 cosmétiques classés par famille avec leur PAO indicatif.</p>
+      </a>
+      <a class="tool-card" href="temps-restant.html">
+        <div class="ico">⏳</div>
+        <h3>Combien de temps me reste-t-il ?</h3>
+        <p>Saisissez une date et une durée : voyez le temps restant instantanément.</p>
+      </a>
+      <a class="tool-card" href="faq.html">
+        <div class="ico">❓</div>
+        <h3>FAQ péremption</h3>
+        <p>Que faire d'un produit périmé, faut-il jeter, que risque-t-on ?</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTENU SEO -->
+  <section class="block">
+    <div class="card">
+      <h2>Comment calculer la date de péremption après ouverture d'un cosmétique ?</h2>
+      <p>La <strong>date de péremption après ouverture</strong>, appelée <strong>PAO</strong> (<em>Period After Opening</em>), est la durée pendant laquelle un produit reste utilisable une fois le flacon ouvert. Elle ne se confond pas avec la date de péremption indiquée sur l'emballage (DDM) : celle-ci concerne le produit scellé, la PAO concerne ce qui se passe <strong>après</strong> la première utilisation.</p>
+      <p>Le calcul est très simple : <strong>date d'ouverture + durée PAO = date limite d'utilisation</strong>. Si votre mascara porte le symbole « 6M » et que vous l'avez ouvert le 12 mars, il doit être abandonné au plus tard le 12 septembre. Notre calculateur fait ce calcul pour vous, convertit les jours restants en une phrase claire et colore le résultat en vert, orange ou rouge selon l'urgence.</p>
+      <ol>
+        <li><strong>Choisissez le type de produit</strong> : chaque famille de cosmétiques a une durée de vie par défaut (mascara 6 mois, crème 12 mois, parfum 36 mois…).</li>
+        <li><strong>Vérifiez le symbole PAO</strong> sur l'emballage : c'est un petit pot ouvert, avec un nombre suivi de la lettre M (6M, 12M, 18M, 24M, 36M). S'il est absent, la règle européenne impose 12 mois minimum pour les produits à DDM, et 30 mois pour les cosmétiques sans DDM.</li>
+        <li><strong>Indiquez la date d'ouverture</strong>, puis lisez la date limite, le nombre de jours restants et le verdict.</li>
+      </ol>
+
+      <h3>Le code couleur du calculateur</h3>
+      <ul>
+        <li><strong>Vert</strong> : plus de 30 % du temps d'utilisation reste disponible. Le produit peut être utilisé normalement.</li>
+        <li><strong>Orange</strong> : il reste entre 10 % et 30 % du temps. Pensez à le remplir bientôt, surtout s'il s'agit d'un produit appliqué sur les yeux.</li>
+        <li><strong>Rouge</strong> : moins de 10 % du temps restant, ou produit déjà périmé. Mieux vaut s'en séparer.</li>
+      </ul>
+
+      <div class="notice">
+        ⚠️ <strong>Les zones à risque sont les yeux et les muqueuses.</strong> Un mascara ouvert depuis plus de 6 mois, un khôl partagé ou un pinceau jamais lavé sont les principales causes d'irritations et d'infections oculaires. En cas de brûlure, de rougeur ou de changement d'odeur, jetez le produit même s'il reste du temps.
+      </div>
+
+      <h3>Pourquoi la PAO varie d'un produit à l'autre ?</h3>
+      <p>Tout dépend du <strong>système de conservation</strong> et du <strong>mode d'emploi</strong>. Un mascara est introduit dans l'œil et stocké à température ambiante dans la salle de bain : 6 mois. Un parfum, fermé et alcoolisé, tient 36 mois. Une crème avec un doseur hermétique se conserve mieux qu'une crème ouverte au doigt. Les huiles végétales non stabilisées rancissent plus vite qu'on ne le croit, et les produits contenant de l'eau (émulsions) abritent plus facilement des germes. La <strong>DDM</strong> (date de durabilité minimale), elle, s'applique au produit non ouvert et se reconnaît à son symbole de sablier.</p>
+      <p>Concrètement, notre outil sert à <strong>trier votre trousse sans y penser</strong> : vous entrez une dizaine de dates d'ouverture en deux minutes, et vous savez exactement quoi garder, quoi remplir et quoi jeter. C'est aussi utile avant un déménagement ou avant de prêter un produit : rien de pire qu'un fond de teint ouvert depuis dix-huit mois.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq-section">
+    <h2>Questions fréquentes</h2>
+    <details>
+      <summary>Qu'est-ce que le symbole PAO exactement ?</summary>
+      <p>PAO signifie <strong>Period After Opening</strong>, durée après ouverture. Il est représenté par un dessin de petit pot ouvert, suivi d'un nombre et de la lettre M (par exemple « 12M »). Il indique combien de mois le produit peut être utilisé une fois ouvert. Il est obligatoire pour la plupart des cosmétiques dont la durabilité est supérieure à 30 mois.</p>
+    </details>
+    <details>
+      <summary>Quelle est la différence entre PAO et DDM ?</summary>
+      <p>La <strong>DDM</strong> (date de durabilité minimale), marquée par un sablier, concerne le produit <strong>scellé</strong> : au-delà, il n'est plus garanti. La <strong>PAO</strong>, elle, concerne le produit <strong>ouvert</strong> et démarre à la première ouverture, pas à la date de fabrication.</p>
+    </details>
+    <details>
+      <summary>Mon cosmétique n'a ni PAO ni DDM, que faire ?</summary>
+      <p>Selon la réglementation européenne, un produit sans DDM indiquée doit être utilisé dans les <strong>30 mois</strong> suivant sa fabrication. En l'absence de toute mention, appliquez la prudence : 12 mois après ouverture pour un maquillage ou une crème, et observez l'odeur, la texture et la couleur avant chaque utilisation.</p>
+    </details>
+    <details>
+      <summary>Que faire d'un produit périmé ?</summary>
+      <p>Ne le réutilisez pas sur le visage ou les yeux. Vous pouvez parfois recycler le contenant (pot à portée de main pour un baume maison), mais le contenu doit aller à la poubelle. Les produits solides peuvent être jetés avec les ordures ménagères ; suivez les consignes de votre commune pour les aérosols et flacons.</p>
+    </details>
+    <details>
+      <summary>Est-il grave d'utiliser un produit périmé de quelques jours ?</summary>
+      <p>La PAO est une <strong>marge de sécurité</strong>, pas une coupure brutale : quelques jours de retard ne rendent pas un produit toxique. En revanche, au-delà de quelques semaines, surtout pour un mascara, un produit pour les yeux ou un après-solaire, l'efficacité et l'innocuité ne sont plus garanties.</p>
+    </details>
+    <details>
+      <summary>Comment prolonger la durée de vie de mes cosmétiques ?</summary>
+      <p>Trois règles suffisent : <strong>fermez toujours</strong> les flacons, <strong>rangez</strong> vos produits au frais et à l'abri de la lumière (pas sur le bord du lavabo), et <strong>nettoyez</strong> vos applicateurs et pinceaux toutes les deux semaines. Un mini-tampon stérile pour prélever une crème évite d'introduire des bactéries au doigt.</p>
+    </details>
+    <details>
+      <summary>Les dates d'ouverture peuvent-elles être modifiées ?</summary>
+      <p>Non : la PAO part de la <strong>première ouverture réelle</strong>. Si vous avez ouvert un produit il y a 8 mois mais qu'il n'a servi que deux fois, il reste techniquement périmé. C'est pour cela qu'il faut noter la date d'ouverture au marqueur sur le contenant.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>PAO-Cosmetiques.fr est un outil 100 % gratuit et indépendant. Aucune donnée n'est enregistrée : tout se calcule dans votre navigateur, votre trousse ne quitte jamais votre appareil.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Calculateur PAO</a>
+      <a href="guide-pao.html">Symboles PAO / DDM</a>
+      <a href="durees-vie.html">Durées de vie</a>
+      <a href="temps-restant.html">Temps restant</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 PAO-Cosmetiques.fr — Tous droits réservés · Outil indicatif, ne remplace pas l'avis d'un dermatologue.</div>
+</footer>
+
+<script>
+(function(){
+  // Durées PAO par défaut (en mois)
+  var PAO = {
+    "mascara":6, "fond-de-teint":12, "serum":12, "creme":12, "huile":12,
+    "parfum":36, "vernis":12, "lipstick":12, "exfoliant":12, "solaire":12,
+    "nettoyant":12, "shampooing":12, "masque":12, "contour-yeux":6,
+    "fard":24, "blush":24, "kohl":12, "baume":12, "auto-bronzant":12, "acide":12,
+    "autre":12
+  };
+
+  var productSel = document.getElementById("product");
+  var paoSel = document.getElementById("pao");
+
+  // Remplit la durée PAO selon le produit choisi
+  productSel.addEventListener("change", function(){
+    var m = PAO[productSel.value] || 12;
+    paoSel.value = String(m);
+  });
+  // Valeur initiale (mascara = 6M)
+  paoSel.value = "6";
+
+  function fmtDate(d){
+    var j = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+    var m = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+    return j[d.getDay()] + " " + d.getDate() + " " + m[d.getMonth()] + " " + d.getFullYear();
+  }
+
+  function addMonths(d, months){
+    var r = new Date(d.getTime());
+    var day = r.getDate();
+    r.setMonth(r.getMonth() + months);
+    // gère le débordement de fin de mois (ex : 31 janv + 1 mois)
+    if(r.getDate() < day){ r.setDate(0); }
+    return r;
+  }
+
+  function render(){
+    var openStr = document.getElementById("opendate").value;
+    var months = parseInt(paoSel.value, 10);
+    var warn = document.getElementById("warn");
+
+    if(!openStr){
+      alert("Veuillez indiquer la date d'ouverture du produit.");
+      return;
+    }
+    var open = new Date(openStr + "T12:00:00");
+    var today = new Date(); today.setHours(12,0,0,0);
+    if(open > today){
+      warn.style.display = "block";
+      warn.textContent = "⚠️ La date d'ouverture est dans le futur : vérifiez votre saisie.";
+      return;
+    }
+
+    var deadline = addMonths(open, months);
+    var totalMs = deadline.getTime() - open.getTime();
+    var leftMs = deadline.getTime() - today.getTime();
+    var leftDays = Math.round(leftMs / 86400000);
+    var usedDays = Math.round((today.getTime() - open.getTime()) / 86400000);
+    var totalDays = Math.round(totalMs / 86400000);
+    var ratio = totalDays > 0 ? leftDays / totalDays : 0;
+
+    var state, verdict, cls;
+    if(leftDays < 0){
+      state = "danger"; cls = "verdict danger";
+      verdict = "❌ Produit périmé depuis " + Math.abs(leftDays) + " jour" + (Math.abs(leftDays) > 1 ? "s" : "");
+    } else if(ratio > 0.30){
+      state = "ok"; cls = "verdict ok";
+      verdict = "✅ Encore bon — " + leftDays + " jour" + (leftDays > 1 ? "s" : "") + " d'utilisation";
+    } else if(ratio > 0.10){
+      state = "warn"; cls = "verdict warn";
+      verdict = "⚠️ À surveiller — " + leftDays + " jour" + (leftDays > 1 ? "s" : "") + " restant" + (leftDays > 1 ? "s" : "");
+    } else {
+      state = "danger"; cls = "verdict danger";
+      verdict = "🔴 À jeter bientôt — " + leftDays + " jour" + (leftDays > 1 ? "s" : "") + " seulement";
+    }
+
+    document.getElementById("placeholder").style.display = "none";
+    document.getElementById("resultBody").style.display = "block";
+
+    document.getElementById("deadline").textContent = fmtDate(deadline);
+    var v = document.getElementById("verdictLine");
+    v.textContent = verdict;
+    v.className = "";
+    v.style.cssText = "display:inline-block;font-weight:700;border-radius:10px;padding:8px 16px;margin-top:8px;" +
+      (state === "ok" ? "background:#e6f6ee;color:#0b8a4b;" :
+       state === "warn" ? "background:#fff3e0;color:#c77700;" :
+       "background:#fdecea;color:#c0392b;");
+
+    document.getElementById("resultSub").textContent =
+      "Ouvert le " + fmtDate(open) + " · PAO " + months + "M · déjà utilisé " + usedDays + " jours sur " + totalDays + ".";
+
+    var pct = Math.max(0, Math.round(ratio * 100));
+    document.getElementById("eqs").innerHTML =
+      '<div class="eq">Temps restant<b>' + (leftDays < 0 ? "0" : leftDays) + ' jours</b></div>' +
+      '<div class="eq">Temps utilisé<b>' + pct + ' %</b></div>' +
+      '<div class="eq">PAO<b>' + months + ' mois</b></div>' +
+      '<div class="eq">Date d\'ouverture<b>' + open.toLocaleDateString("fr-FR") + '</b></div>';
+
+    if(state === "danger"){
+      warn.style.display = "block";
+      warn.textContent = "⚠️ Ce produit a dépassé sa durée d'utilisation sécurisée : jetez-le, en particulier s'il s'agit d'un produit pour les yeux ou d'une émulsion contenant de l'eau.";
+    } else if(state === "warn"){
+      warn.style.display = "block";
+      warn.textContent = "💡 Vous approchez de la fin de la PAO : pensez à remplir ce produit bientôt et vérifiez qu'il n'a pas changé d'odeur ou de texture.";
+    } else {
+      warn.style.display = "none";
+    }
+
+    if(window.innerWidth < 760){
+      document.getElementById("result").scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  }
+
+  document.getElementById("calc").addEventListener("click", render);
+  document.getElementById("reset").addEventListener("click", function(){
+    document.getElementById("opendate").value = "";
+    productSel.value = "mascara";
+    paoSel.value = "6";
+    document.getElementById("placeholder").style.display = "block";
+    document.getElementById("resultBody").style.display = "none";
+    document.getElementById("warn").style.display = "none";
+  });
+})();
+</script>
+
+</body>
+</html>
